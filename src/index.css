@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #fafafa;
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C9A84C;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E5C76B;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center justify-center bg-gold text-black font-semibold px-8 py-3.5 text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-gold-light active:scale-[0.97] cursor-pointer select-none;
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center justify-center border border-white text-white font-semibold px-8 py-3.5 text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-white hover:text-black active:scale-[0.97] cursor-pointer select-none;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center border border-gold text-gold font-semibold px-8 py-3.5 text-xs tracking-[0.2em] uppercase transition-all duration-300 hover:bg-gold hover:text-black active:scale-[0.97] cursor-pointer select-none;
+  }
+
+  .btn-sm-gold {
+    @apply inline-flex items-center justify-center bg-gold text-black font-semibold px-5 py-2.5 text-xs tracking-[0.15em] uppercase transition-all duration-300 hover:bg-gold-light active:scale-[0.97] cursor-pointer;
+  }
+
+  .section-label {
+    @apply text-gold text-[10px] tracking-[0.5em] uppercase font-semibold block;
+  }
+
+  .section-title {
+    @apply font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight;
+  }
+
+  .input-field {
+    @apply w-full bg-transparent border border-border px-4 py-3 text-white text-sm placeholder-muted focus:outline-none focus:border-gold transition-colors duration-200;
+  }
+
+  .nav-link {
+    @apply text-white/80 hover:text-white font-medium text-sm tracking-wide transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-px after:bg-gold after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .product-badge {
+    @apply absolute top-3 left-3 text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 z-10;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #A07C30, #C9A84C, #E5C76B);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .clip-hero {
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 85% 100%, 0 100%);
+  }
+}
