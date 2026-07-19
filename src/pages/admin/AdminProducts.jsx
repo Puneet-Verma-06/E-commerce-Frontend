@@ -28,6 +28,18 @@ function Modal({ open, onClose, title, children }) {
   )
 }
 
+function Field({ label, id, textarea, ...props }) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-white/70 text-xs font-semibold tracking-wider uppercase block mb-2">{label}</label>
+      {textarea
+        ? <textarea id={id} className="input-field text-sm resize-none w-full" {...props} />
+        : <input id={id} className="input-field text-sm" {...props} />
+      }
+    </div>
+  )
+}
+
 const EMPTY_FORM = {
   name: '', description: '', shortDescription: '',
   category: '', price: '', discountPrice: '',
@@ -161,15 +173,7 @@ export default function AdminProducts() {
     p.sku?.toLowerCase().includes(search.toLowerCase())
   )
 
-  const Field = ({ label, id, textarea, ...props }) => (
-    <div>
-      <label htmlFor={id} className="text-white/70 text-xs font-semibold tracking-wider uppercase block mb-2">{label}</label>
-      {textarea
-        ? <textarea id={id} className="input-field text-sm resize-none w-full" {...props} />
-        : <input id={id} className="input-field text-sm" {...props} />
-      }
-    </div>
-  )
+
 
   return (
     <div className="space-y-6">
